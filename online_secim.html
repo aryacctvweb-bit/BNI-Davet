@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Toplantı Daveti</title>
+    <style>
+        body {
+            font-family: sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 600px;
+            margin: 20px auto;
+            padding: 20px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+        }
+        .date {
+            font-weight: bold;
+        }
+        .input-group {
+            margin-bottom: 15px;
+        }
+        .input-group label {
+            display: block;
+            margin-bottom: 5px;
+        }
+        .copy-button {
+            padding: 10px 20px;
+            background-color: #25D366;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            margin-top: 20px;
+        }
+        .copy-button:hover {
+            background-color: #128C7E;
+        }
+        #online-message-content, #physical-message-content {
+            display: none;
+        }
+        .selection-group {
+            margin-bottom: 20px;
+        }
+        .selection-group label {
+            font-weight: bold;
+            display: block;
+            margin-bottom: 5px;
+        }
+        .radio-selection label {
+            font-weight: normal;
+            display: inline-flex;
+            align-items: center;
+            margin-right: 20px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="selection-group">
+        <label for="group-selector">Grup Seçimi:</label>
+        <select id="group-selector">
+            <option value="Alarga">Alarga</option>
+            <option value="Alesta">Alesta</option>
+            <option value="Pruva">Pruva</option>
+            <option value="Midas">Midas</option>
+            <option value="Eagle">Eagle</option>
+        </select>
+    </div>
+
+    <div class="selection-group radio-selection">
+        <label>Toplantı Tipi:</label>
+        <label>
+            <input type="radio" name="meeting-type" value="physical" checked>
+            Fiziki
+        </label>
+        <label>
+            <input type="radio" name="meeting-type" value="online">
+            Online
+        </label>
+    </div>
+
+    <div class="input-group">
+        <label for="name">İsim:</label>
+        <input type="text" id="name" placeholder="İsim giriniz">
+    </div>
+    <div class="input-group">
+        <label for="title">Unvan:</label>
+        <select id="title">
+            <option value="Hanım">Hanım</option>
+            <option value="Bey">Bey</option>
+        </select>
+    </div>
+
+    <div id="physical-message-content">
+        <p><span id="physical-salutation">Merhaba...</span></p>
+        <p><span class="date" id="physical-tarih"></span></p>
+        <p>Saat: Sabah 06:45-08:30 (Toplantının başlama ve bitiş saatlerine tam olarak uymanızı rica ederiz.)</p>
+        <p>Katılım Bedeli: 1200 TL(kdv dahil)</p>
+        <p>Aşağıdaki linklerden toplantımıza ödeme ve kayıt yapmanızı rica ederiz.</p>
+        <p>KAYIT LİNKİ: https://bnionline.bni.com.tr/islem/<span id="physical-group-link">alarga</span>-ziyaretci-katilim/</p>
+        <p>Toplantı Yerimiz;<br>
+        Dragos Teras<br>
+        0(554) 135 06 34<br>
+        Konum: http://googleusercontent.com/maps.google.com/7</p>
+        <p>🍽 Kahvaltı dahil<br>
+        🚗 Otopark Mevcut<br>
+        ⏰ 06:45 - 08:30<br>
+        👔👗 Dress Code - İş Toplantısı</p>
+        <p>Firmanızı tüm katılımcılarımıza tanıtabileceğiniz ve ne tür müşteriler ve iş bağlantıları aradığınızı iletebileceğiniz, kısa bir sunum imkânı da sunulacaktır. Hazırlıklı gelmenizi ve yanınıza bolca kartvizit getirmenizi tavsiye ederiz.</p>
+        <p>Bir gün öncesinden, katılımcı sayısını belirlemek üzere (beraber katılmak isteyebileceğiniz başka iş sahibi dostlarınızı da davet edebilirsiniz) sizi arayacağız. Toplantı Düzeni için tam olarak kaç kişinin geldiğini bilmemiz gerekiyor. Toplantı öncesi sorularınız olursa, lütfen benimle irtibata geçiniz.</p>
+        <p>Görüşebilmek dileğiyle, esen kalın.</p>
+        <p>Sevgi ve saygılarımla</p>
+    </div>
+
+    <div id="online-message-content">
+        <span id="online-salutation">Merhaba...</span>
+        <p>Telefonda da söz verdiğim üzere, BNI <span id="online-group-name">Alarga</span> toplantımız ile ilgili bilgileri aşağıda paylaşıyorum. Toplantıya katılmadan önce, aşağıdaki süreçleri takip ederseniz memnun oluruz.</p>
+        <p><span class="date" id="online-tarih"></span></p>
+        <p>Saat: SABAH 06:45-08:30 (Toplantının başlama ve bitiş saatlerine tam olarak uymanızı rica ederiz.)</p>
+        <p>Katılım Bedeli: Toplantımız “Online” yapıldığı için herhangi bir ücret alınmamaktadır.</p>
+        <p>Aşağıda ki linkten toplantımıza kayıt yapmanızı rica ederiz.</p>
+        <p>https://bnionline.bni.com.tr/islem/<span id="online-kayit-linki">pruva-online-ziyaretci-katilim</span>/</p>
+        <p>Online Toplantımız için Zoom Odamızın linki:<br><span id="online-zoom-link">https://bnionline.zoom.us/j/4147359559</span></p>
+        <p>(Lütfen sabah 06.45’te online toplantımıza bu link üzerinden giriş yapınız)</p>
+        <p>Firmanızı tüm katılımcılarımıza tanıtabileceğiniz ve ne tür müşteriler ve iş bağlantıları aradığınızı iletebileceğiniz, kısa bir sözlü sunum imkânı da sunulacaktır. Hazırlıklı gelmenizi tavsiye ederiz.</p>
+        <p>Bir gün öncesinden, iş sahibi dostlarınızı da davet edebilirsiniz, sizi arayacağız, toplantı düzeni için tam olarak kaç kişinin geldiğini bilmemiz gerekiyor. Toplantı öncesi sorularınız olursa, lütfen benimle irtibata geçiniz.</p>
+        <p>Görüşebilmek dileğiyle, esen kalın.</p>
+        <p>Sevgi ve saygılarımla.</p>
+    </div>
+
+    <button class="copy-button" onclick="copyMessage()">WhatsApp Mesajını Kopyala</button>
+
+    <script>
+        // Zoom linklerini ve kayıt linklerini burada düzenleyebilirsiniz
+        const groupLinks = {
+            'Alarga': {
+                kayit: 'alarga-online-ziyaretci-katilim',
+                zoom: 'https://bnionline.zoom.us/j/1234567890' // Örnek Zoom linki
+            },
+            'Alesta': {
+                kayit: 'alesta-online-ziyaretci-katilim',
+                zoom: 'https://bnionline.zoom.us/j/1111111111'
+            },
+            'Pruva': {
+                kayit: 'pruva-online-ziyaretci-katilim',
+                zoom: 'https://bnionline.zoom.us/j/4147359559' // Mevcut linkiniz
+            },
+            'Midas': {
+                kayit: 'midas-online-ziyaretci-katilim',
+                zoom: 'https://bnionline.zoom.us/j/2222222222'
+            },
+            'Eagle': {
+                kayit: 'eagle-online-ziyaretci-katilim',
+                zoom: 'https://bnionline.zoom.us/j/3333333333'
+            }
+        };
+
+        // Tüm mesaj alanlarını güncelleyen ana fonksiyon
+        function updateAllFields() {
+            const groupName = document.getElementById('group-selector').value;
+            const meetingType = document.querySelector('input[name="meeting-type"]:checked').value;
+
+            // Grup adını günceller
+            if (document.getElementById('online-group-name')) {
+                document.getElementById('online-group-name').innerText = groupName;
+            }
+            if (document.getElementById('physical-group-link')) {
+                document.getElementById('physical-group-link').innerText = groupName.toLowerCase();
+            }
+
+            // Online toplantı detaylarını günceller
+            if (meetingType === 'online') {
+                const groupDetails = groupLinks[groupName];
+                document.getElementById('online-kayit-linki').innerText = groupDetails.kayit;
+                document.getElementById('online-zoom-link').innerText = groupDetails.zoom;
+            }
+
+            updateSalutation();
+            switchMeetingType();
+        }
+
+        // İsim ve unvanı günceller
+        function updateSalutation() {
+            const name = document.getElementById('name').value;
+            const title = document.getElementById('title').value;
+            const salutationText = name ? `Merhaba ${name} ${title}` : 'Merhaba...';
+            document.getElementById('online-salutation').innerText = salutationText;
+            document.getElementById('physical-salutation').innerText = salutationText;
+        }
+
+        // Tarihi otomatik olarak hesaplar
+        function getThursday(isOnline) {
+            const today = new Date();
+            const dayOfWeek = today.getDay();
+            const diff = dayOfWeek <= 4 ? 4 - dayOfWeek : 4 - dayOfWeek + 7;
+            const thursday = new Date(today.setDate(today.getDate() + diff));
+            
+            let options;
+            if (isOnline) {
+                options = { day: '2-digit', month: '2-digit', year: 'numeric' };
+                const formattedDate = thursday.toLocaleDateString('tr-TR', options);
+                return `Tarih:${formattedDate} Perşembe`;
+            } else {
+                options = { year: 'numeric', month: 'long', day: 'numeric' };
+                const formattedDate = thursday.toLocaleDateString('tr-TR', options);
+                return `Tarih: ${formattedDate}, Perşembe`;
+            }
+        }
+        
+        // Mesajı kopyalar
+        function copyMessage() {
+            const selectedType = document.querySelector('input[name="meeting-type"]:checked').value;
+            const container = document.getElementById(`${selectedType}-message-content`);
+            const content = container.innerText;
+            
+            navigator.clipboard.writeText(content).then(() => {
+                alert('Mesaj başarıyla kopyalandı! WhatsApp\'a yapıştırabilirsiniz.');
+            }).catch(err => {
+                console.error('Kopyalama hatası:', err);
+                alert('Kopyalama başarısız oldu. Lütfen metni manuel olarak kopyalayın.');
+            });
+        }
+
+        // Toplantı tipi değişimini yönetir
+        function switchMeetingType() {
+            const selectedType = document.querySelector('input[name="meeting-type"]:checked').value;
+            document.getElementById('online-message-content').style.display = 'none';
+            document.getElementById('physical-message-content').style.display = 'none';
+
+            if (selectedType === 'online') {
+                document.getElementById('online-message-content').style.display = 'block';
+                document.getElementById('online-tarih').innerText = getThursday(true);
+            } else {
+                document.getElementById('physical-message-content').style.display = 'block';
+                document.getElementById('physical-tarih').innerText = getThursday(false);
+            }
+        }
+
+        // Olay dinleyicilerini ekler
+        document.getElementById('name').addEventListener('input', updateAllFields);
+        document.getElementById('title').addEventListener('change', updateAllFields);
+        document.getElementById('group-selector').addEventListener('change', updateAllFields);
+        document.querySelectorAll('input[name="meeting-type"]').forEach(radio => {
+            radio.addEventListener('change', updateAllFields);
+        });
+
+        // Sayfa yüklendiğinde varsayılan ayarları yapar
+        updateAllFields();
+    </script>
+</body>
+</html>
